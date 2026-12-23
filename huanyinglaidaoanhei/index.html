@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗黑51区_暗黑风格51区官方网站_暗黑51区品牌资讯</title>
+<meta name="description" content="暗黑51区品牌官方网站，聚焦暗黑51区主题内容、产品、资讯与玩家社区，提供暗黑51区品牌故事、活动日程、常见问题与联系入口。">
+<meta name="keywords" content="暗黑51区,暗黑风格51区,51区暗黑主题,暗黑51区资讯">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --bg:#0b0f1a;
+  --bg-2:#111726;
+  --panel:#151d2f;
+  --panel-2:#1b2438;
+  --line:rgba(140,160,200,.18);
+  --text:#e8ecf6;
+  --muted:#9aa7c0;
+  --brand:#7c5cff;
+  --brand-2:#22d3ee;
+  --accent:#ffbf47;
+  --ok:#3ddc97;
+  --radius:16px;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(124,92,255,.20), transparent 60%),
+    radial-gradient(900px 500px at 5% 15%, rgba(34,211,238,.12), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none;transition:color .25s ease}
+a:hover,a:focus-visible{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:rgba(124,92,255,.45);color:#fff}
+.wrap{width:min(100% - 2.2rem,var(--max));margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(11,15,26,.92),rgba(11,15,26,.72));
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;letter-spacing:.06em;color:var(--text)}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#080b14;font-weight:900;font-size:.85rem;
+  box-shadow:0 0 22px rgba(124,92,255,.55);
+}
+.logo span.name{background:linear-gradient(90deg,#fff,#b9a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:.35rem;align-items:center}
+.nav-links a{
+  color:var(--muted);font-size:.93rem;padding:.45rem .7rem;border-radius:999px;transition:.25s ease;
+}
+.nav-links a:hover,.nav-links a:focus-visible{color:#fff;background:rgba(124,92,255,.18)}
+.nav-links a.active{color:#fff;background:rgba(124,92,255,.28)}
+.menu-btn{
+  display:none;background:var(--panel);border:1px solid var(--line);color:var(--text);
+  width:42px;height:42px;border-radius:12px;font-size:1.15rem;cursor:pointer;
+}
+@media (max-width:860px){
+  .menu-btn{display:block}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:.15rem;
+    background:rgba(15,20,34,.98);border-bottom:1px solid var(--line);
+    padding:.6rem 1.1rem 1rem;display:none;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.65rem .8rem}
+}
+
+/* hero */
+.hero{position:relative;padding:clamp(2.6rem,7vw,5.2rem) 0 clamp(2.2rem,6vw,4rem);overflow:hidden}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--brand-2);
+  border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.08);
+  padding:.32rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+h1{font-size:clamp(2rem,5.4vw,3.35rem);line-height:1.15;margin:.1rem 0 1rem;letter-spacing:.01em}
+h1 .glow{background:linear-gradient(100deg,#fff 10%,#a78bfa 55%,#22d3ee 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(.98rem,1.6vw,1.08rem);max-width:52ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.3rem;border-radius:12px;
+  font-weight:700;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:.25s ease;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#5b6bff);color:#fff;box-shadow:0 10px 26px rgba(124,92,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(124,92,255,.48)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{background:rgba(124,92,255,.16);transform:translateY(-2px)}
+.hero-art{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero-art img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(1.05) contrast(1.05)}
+.hero-art .badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(10,14,24,.82);
+  border:1px solid var(--line);border-radius:12px;padding:.5rem .85rem;font-size:.82rem;color:#dfe6f7;
+  backdrop-filter:blur(8px);
+}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:2.2rem}
+@media (max-width:640px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+.stat{
+  background:linear-gradient(160deg,var(--panel),rgba(27,36,56,.55));
+  border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem;transition:.3s ease;
+}
+.stat:hover{border-color:rgba(124,92,255,.55);transform:translateY(-3px)}
+.stat b{display:block;font-size:1.35rem;color:#fff;letter-spacing:.02em}
+.stat small{color:var(--muted);font-size:.8rem}
+
+/* section base */
+section{padding:clamp(2.4rem,6vw,4.2rem) 0}
+.section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
+h2{font-size:clamp(1.45rem,3.4vw,2.05rem);margin:0;letter-spacing:.01em}
+h2 .k{color:var(--brand-2)}
+.section-head p{color:var(--muted);margin:.35rem 0 0;font-size:.95rem;max-width:60ch}
+h3{font-size:1.1rem;margin:.2rem 0 .5rem}
+.tag{
+  display:inline-block;font-size:.74rem;letter-spacing:.12em;color:var(--brand-2);
+  border:1px solid rgba(34,211,238,.3);border-radius:999px;padding:.16rem .62rem;margin-bottom:.7rem;
+}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3.5vw,2.6rem);align-items:start}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}}
+.panel{background:linear-gradient(160deg,var(--panel),rgba(27,36,56,.5));border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.panel p{color:var(--muted);margin:.6rem 0}
+.feat-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.7rem}
+.feat-list li{display:flex;gap:.7rem;align-items:flex-start;color:#cfd8ec;font-size:.94rem}
+.feat-list li::before{
+  content:"◆";color:var(--brand);font-size:.75rem;line-height:1.9;flex:none;
+}
+
+/* cards grid */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.1rem}
+.card{
+  background:linear-gradient(170deg,var(--panel),rgba(20,27,43,.9));
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .32s ease,border-color .32s ease,box-shadow .32s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);border-color:rgba(124,92,255,.55);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.card-media{position:relative;overflow:hidden;aspect-ratio:16/10}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.card-body p{color:var(--muted);font-size:.9rem;margin:0}
+.card-meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:.7rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.chip{
+  border:1px solid var(--line);background:rgba(124,92,255,.12);color:#c9bcff;
+  border-radius:999px;padding:.14rem .6rem;font-size:.76rem;
+}
+.link-more{font-size:.84rem;font-weight:700}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.2rem}
+.filter-bar input[type="search"]{
+  flex:1 1 220px;min-width:180px;background:var(--panel);border:1px solid var(--line);
+  color:var(--text);border-radius:10px;padding:.6rem .85rem;font-size:.92rem;transition:.25s ease;
+}
+.filter-bar input[type="search"]::placeholder{color:#6f7d99}
+.filter-bar input[type="search"]:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(124,92,255,.22)}
+.tag-btn{
+  background:var(--panel);border:1px solid var(--line);color:var(--muted);
+  border-radius:999px;padding:.42rem .9rem;font-size:.85rem;cursor:pointer;transition:.25s ease;
+}
+.tag-btn:hover{color:#fff;border-color:rgba(124,92,255,.5)}
+.tag-btn.active{background:linear-gradient(135deg,var(--brand),#5b6bff);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(124,92,255,.35)}
+.empty{color:var(--muted);font-size:.92rem;padding:1rem 0}
+
+/* timeline */
+.timeline{display:grid;gap:1rem;counter-reset:steps}
+.tl-item{
+  display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;
+  background:linear-gradient(160deg,var(--panel),rgba(27,36,56,.5));
+  border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;
+  transition:.3s ease;
+}
+.tl-item:hover{border-color:rgba(34,211,238,.5);transform:translateX(4px)}
+.tl-num{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;
+  background:rgba(124,92,255,.16);border:1px solid rgba(124,92,255,.4);color:#c9bcff;
+}
+.tl-item p{color:var(--muted);font-size:.92rem;margin:.2rem 0 0}
+
+/* faq */
+.faq{display:grid;gap:.7rem}
+.faq-item{background:linear-gradient(160deg,var(--panel),rgba(27,36,56,.5));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;color:var(--text);
+  padding:1rem 1.1rem;font-size:1rem;font-weight:700;cursor:pointer;display:flex;
+  justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
+}
+.faq-q .ic{color:var(--brand-2);transition:transform .3s ease;flex:none}
+.faq-item.open .faq-q .ic{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .38s ease;color:var(--muted);font-size:.92rem}
+.faq-a p{padding:0 1.1rem 1.05rem;margin:0}
+.faq-item.open .faq-a{max-height:280px}
+
+/* engagement */
+.engage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+.engage{
+  background:linear-gradient(160deg,var(--panel-2),rgba(20,27,43,.85));
+  border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  display:flex;flex-direction:column;gap:.7rem;transition:.3s ease;
+}
+.engage:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.45)}
+.engage h3{margin:0;font-size:1.02rem}
+.engage p{color:var(--muted);font-size:.88rem;margin:0}
+.act-btn{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:.45rem;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);
+  border-radius:999px;padding:.45rem .95rem;font-size:.86rem;cursor:pointer;transition:.25s ease;
+  font-family:inherit;
+}
+.act-btn:hover{border-color:var(--brand);background:rgba(124,92,255,.18)}
+.act-btn.done{background:linear-gradient(135deg,var(--ok),#26b47f);border-color:transparent;color:#06231a;font-weight:700}
+.act-btn.liked{background:linear-gradient(135deg,#ff6b6b,#ff8e53);border-color:transparent;color:#2a0a0a;font-weight:700}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:rgba(16,22,36,.96);border:1px solid rgba(124,92,255,.5);color:#fff;
+  padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:.3s ease;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* footer */
+.site-footer{border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(11,15,26,.4),rgba(8,11,19,.95));padding:2.4rem 0 1.4rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+@media (max-width:780px){.foot-grid{grid-template-columns:1fr}}
+.foot-grid h4{margin:0 0 .6rem;font-size:.95rem;color:#fff}
+.foot-grid p,.foot-grid a{color:var(--muted);font-size:.86rem}
+.foot-links{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.foot-bottom{margin-top:1.8rem;padding-top:1rem;border-top:1px solid var(--line);color:#7a879f;font-size:.8rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* back to top */
+.to-top{
+  position:fixed;right:18px;bottom:18px;z-index:70;width:46px;height:46px;border-radius:14px;
+  background:linear-gradient(135deg,var(--brand),#5b6bff);color:#fff;border:none;cursor:pointer;
+  font-size:1.1rem;box-shadow:0 12px 28px rgba(124,92,255,.45);
+  opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s ease;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+
+/* dialog */
+dialog{
+  border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);
+  padding:1.4rem;max-width:min(92vw,460px);width:100%;box-shadow:var(--shadow);
+}
+dialog::backdrop{background:rgba(5,8,15,.7);backdrop-filter:blur(4px)}
+dialog h3{margin-top:0}
+dialog p{color:var(--muted);font-size:.92rem}
+.dlg-actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1rem}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="暗黑51区 首页">
+      <span class="mark">51</span>
+      <span class="name">暗黑51区</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#about">品牌故事</a>
+      <a href="#products">主题内容</a>
+      <a href="#info">动态资讯</a>
+      <a href="#guide">参与指南</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">暗黑51区 · 主题品牌官网</span>
+        <h1 id="hero-title">欢迎来到<span class="glow">暗黑51区</span>的夜色边界</h1>
+        <p class="lead">暗黑51区是一处围绕暗黑风格主题内容、影像记录与玩家社区打造的品牌阵地。我们以冷峻的霓虹质感与克制的叙事方式，记录每一次探索、每一次相遇，也让暗黑51区的故事被更清晰地看见。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#products">浏览主题内容 →</a>
+          <a class="btn btn-ghost" href="#guide">了解参与方式</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b>18</b><small>主题内容系列</small></div>
+          <div class="stat"><b>420+</b><small>影像与记录</small></div>
+          <div class="stat"><b>2600</b><small>社区成员</small></div>
+          <div class="stat"><b>7</b><small>线下主题场次</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=70" alt="暗黑51区主题视觉：深色夜景中的霓虹光影与建筑轮廓" loading="eager" width="1000" height="750">
+        <span class="badge">暗黑51区 · 夜间主题记录</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="tag">BRAND STORY</span>
+          <h2 id="about-title">关于<span class="k">暗黑51区</span>的由来</h2>
+          <p>我们相信，暗黑不等于阴沉，而是一种更专注、更锋利的表达方式。</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="panel">
+          <h3>从一场夜间记录开始的品牌</h3>
+          <p>暗黑51区最早起源于一次小范围的夜间主题影像记录。参与者希望找到一种不同于常规叙事的表达：用更深的底色、更清晰的光源和更有节制的画面，去呈现隐藏在日常生活背后的秩序感。随着记录逐渐累积，暗黑51区从一次尝试，成长为一个具有稳定风格的品牌名称。</p>
+          <p>如今的暗黑51区，已经扩展为主题内容企划、视觉影像、社区交流与线下场次并行的复合型品牌。我们不追逐喧闹，而是专注于把每一个与暗黑51区相关的细节做扎实：从配色到动线，从选题到呈现，都保持统一的暗黑风格。</p>
+          <p>如果你也在寻找一种更安静但更有力量的表达，欢迎了解暗黑51区的故事与内容体系。</p>
+        </div>
+        <div class="panel">
+          <h3>我们坚持的四件事</h3>
+          <ul class="feat-list">
+            <li>风格一致：所有暗黑51区内容保持统一的暗黑视觉语言，避免风格漂移。</li>
+            <li>内容可信：每一条记录都保留时间、场景与来源说明，方便回看与核对。</li>
+            <li>参与友好：暗黑51区的社区入口保持开放，新成员可以从观察者开始。</li>
+            <li>节奏克制：更新频率稳定但不打扰，拒绝以夸张标题制造噪音。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" aria-labelledby="products-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="tag">THEMES</span>
+          <h2 id="products-title"><span class="k">暗黑51区</span>主题内容矩阵</h2>
+          <p>以下为暗黑51区当前公开的六个主题方向，可按标签或关键词快速筛选。</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="search" aria-label="主题内容筛选">
+        <input type="search" id="searchInput" placeholder="输入关键词筛选，如：夜景、影像、社区…" aria-label="搜索主题内容">
+        <button class="tag-btn active" data-tag="all" type="button">全部</button>
+        <button class="tag-btn" data-tag="ce" type="button">视觉企划</button>
+        <button class="tag-btn" data-tag="ac" type="button">活动场次</button>
+        <button class="tag-btn" data-tag="co" type="button">社区</button>
+      </div>
+
+      <div class="cards" id="cardGrid">
+        <article class="card" data-tag="ce" data-key="暗黑51区 夜间 影像 光影 夜景">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=800&q=70" alt="暗黑51区夜景视觉企划：城市夜空中的光束与暗色建筑" loading="lazy" width="800" height="500">
+          </div>
+          <div class="card-body">
+            <span class="chip">视觉企划</span>
+            <h3>夜间影像企划</h3>
+            <p>围绕暗黑51区的夜色谱系展开的影像计划，重点记录光源、轮廓与空间关系。</p>
+            <div class="card-meta"><span>2026 · 第一季</span><a class="link-more" href="#info">查看详情</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="ac" data-key="暗黑51区 线下 活动 场次 聚会">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=70" alt="暗黑51区线下主题场次：暗色空间中的灯光与参与者剪影" loading="lazy" width="800" height="500">
+          </div>
+          <div class="card-body">
+            <span class="chip">活动场次</span>
+            <h3>线下主题场次</h3>
+            <p>小规模、重体验的暗黑51区线下活动，控制人数，强调现场氛围与真实交流。</p>
+            <div class="card-meta"><span>2026 · 每季一场</span><a class="link-more" href="#guide">参与说明</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="co" data-key="暗黑51区 社区 成员 交流 分享">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=70" alt="暗黑51区社区成员交流场景：围坐讨论主题内容" loading="lazy" width="800" height="500">
+          </div>
+          <div class="card-body">
+            <span class="chip">社区</span>
+            <h3>社区共创计划</h3>
+            <p>成员可以提交选题、补充记录与参与评审，让暗黑51区的内容更接近真实体验。</p>
+            <div class="card-meta"><span>长期开放</span><a class="link-more" href="#guide">加入方式</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="ce" data-key="暗黑51区 色彩 视觉 规范 风格">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=70" alt="暗黑51区视觉配色示例：深蓝底色搭配紫色与青色光效" loading="lazy" width="800" height="500">
+          </div>
+          <div class="card-body">
+            <span class="chip">视觉企划</span>
+            <h3>暗黑视觉规范</h3>
+            <p>公开暗黑51区的基础配色、字体与版式原则，便于合作方保持一致的视觉呈现。</p>
+            <div class="card-meta"><span>版本 2.4</span><a class="link-more" href="#about">风格说明</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="ac" data-key="暗黑51区 夜行 走读 城市 观察">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=70" alt="暗黑51区夜行走读记录：夜间城市街道上的灯光轨迹" loading="lazy" width="800" height="500">
+          </div>
+          <div class="card-body">
+            <span class="chip">活动场次</span>
+            <h3>夜行走读记录</h3>
+            <p>以缓慢步行的方式观察城市夜色，记录光源变化与空间细节，形成暗黑51区观察档案。</p>
+            <div class="card-meta"><span>每月更新</span><a class="link-more" href="#info">查看档案</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="co" data-key="暗黑51区 问答 新成员 入门 指引">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70" alt="暗黑51区新成员入门指引：桌面上的笔记与暗色环境" loading="lazy" width="800" height="500">
+          </div>
+          <div class="card-body">
+            <span class="chip">社区</span>
+            <h3>新成员入门指引</h3>
+            <p>从了解暗黑51区的基础规则开始，逐步参与阅读、讨论与线下场次，降低入门门槛。</p>
+            <div class="card-meta"><span>随时可读</span><a class="link-more" href="#faq">查看问答</a></div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip" hidden>没有找到匹配的主题内容，请尝试其他关键词。</p>
+    </div>
+  </section>
+
+  <!-- Info / timeline -->
+  <section id="info" aria-labelledby="info-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="tag">NEWS</span>
+          <h2 id="info-title"><span class="k">暗黑51区</span>动态资讯与近况</h2>
+          <p>品牌近期的内容更新、活动安排与阶段性说明，按时间顺序整理。</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-num">01</div>
+          <div>
+            <h3>2026 冬季主题企划启动</h3>
+            <p>暗黑51区冬季主题以“冷光”为核心意象，围绕更低的色温与更清晰的光源展开影像记录，预计在 12 月下旬公开第一组样片。参与社区提交的选题将优先纳入候选清单。</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-num">02</div>
+          <div>
+            <h3>社区共创通道完成升级</h3>
+            <p>暗黑51区社区共创入口重新整理了提交流程，成员现在可以在提交选题时附带参考图、期望时间与场景说明，评审结果会在五个工作日内反馈。</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-num">03</div>
+          <div>
+            <h3>线下场次名额规则调整</h3>
+            <p>为保证现场体验，暗黑51区线下主题场次继续采用小规模预约制。新成员需先完成一次线上说明会，方可进入线下报名名单。</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-num">04</div>
+          <div>
+            <h3>视觉规范更新至 2.4 版</h3>
+            <p>本轮更新细化了暗黑51区在深色背景下的文字对比要求，并补充了移动端字号建议，方便合作方在不同设备上保持一致的阅读体验。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="tag">PARTICIPATE</span>
+          <h2 id="guide-title">如何参与<span class="k">暗黑51区</span></h2>
+          <p>从阅读到参与，四个步骤即可完成从观察者到共创者的转变。</p>
+        </div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=70" alt="暗黑51区参与步骤一：阅读基础规则与内容说明" loading="lazy" width="800" height="500">
+          </div>
+          <div class="card-body">
+            <span class="chip">步骤 01</span>
+            <h3>阅读基础说明</h3>
+            <p>先了解暗黑51区的风格边界与内容规则，确认自己的兴趣方向与参与预期。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=70" alt="暗黑51区参与步骤二：在社区入口提交参与意向" loading="lazy" width="800" height="500">
+          </div>
+          <div class="card-body">
+            <span class="chip">步骤 02</span>
+            <h3>提交参与意向</h3>
+            <p>在社区入口填写简单的参与意向，说明希望观察、讨论还是参与共创。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=70" alt="暗黑51区参与步骤三：参加线上说明会与讨论" loading="lazy" width="800" height="500">
+          </div>
+          <div class="card-body">
+            <span class="chip">步骤 03</span>
+            <h3>参加线上说明会</h3>
+            <p>参与一次简短的线上说明，熟悉暗黑51区的内容节奏与协作方式。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=70" alt="暗黑51区参与步骤四：加入线下主题场次与共创" loading="lazy" width="800" height="500">
+          </div>
+          <div class="card-body">
+            <span class="chip">步骤 04</span>
+            <h3>进入线下与共创</h3>
+            <p>完成前置步骤后即可预约暗黑51区线下场次，并参与后续共创项目。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engagement -->
+  <section aria-labelledby="engage-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="tag">INTERACT</span>
+          <h2 id="engage-title">与<span class="k">暗黑51区</span>保持连接</h2>
+          <p>你的一次点赞、收藏或分享，都会成为暗黑51区继续更新的信号。</p>
+        </div>
+      </div>
+      <div class="engage-grid">
+        <div class="engage">
+          <h3>为本页点赞</h3>
+          <p>让更多对暗黑51区感兴趣的人看到这份品牌介绍。</p>
+          <button class="act-btn" id="likeBtn" type="button" aria-pressed="false">♡ 点赞 <span id="likeCount">128</span></button>
+        </div>
+        <div class="engage">
+          <h3>收藏这份介绍</h3>
+          <p>收藏后可在你的浏览器中快速回到暗黑51区页面。</p>
+          <button class="act-btn" id="favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+        </div>
+        <div class="engage">
+          <h3>复制页面链接</h3>
+          <p>把暗黑51区的官方入口分享给朋友或协作伙伴。</p>
+          <button class="act-btn" id="copyBtn" type="button">⧉ 复制链接</button>
+        </div>
+        <div class="engage">
+          <h3>分享与反馈</h3>
+          <p>有建议或想参与暗黑51区的内容共创，可通过反馈入口联系。</p>
+          <button class="act-btn" id="shareBtn" type="button">↗ 分享与反馈</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="tag">FAQ</span>
+          <h2 id="faq-title"><span class="k">暗黑51区</span>常见问题</h2>
+          <p>关于参与方式、内容更新与线下场次的常见疑问，点击展开查看。</p>
+        </div>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">暗黑51区是什么类型的品牌？<span class="ic">＋</span></button>
+          <div class="faq-a"><p>暗黑51区是一个以暗黑风格视觉与主题内容为核心内容的品牌，涵盖主题企划、影像记录、社区交流与线下场次等方向，强调统一的视觉语言与克制的表达节奏。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何参与暗黑51区的线下活动？<span class="ic">＋</span></button>
+          <div class="faq-a"><p>线下场次采用预约制。需先阅读基础说明、提交参与意向并完成一次线上说明会，之后即可进入线下报名名单。名额有限，按报名顺序确认。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">暗黑51区的内容多久更新一次？<span class="ic">＋</span></button>
+          <div class="faq-a"><p>主题企划通常按季度推进，影像与记录类内容每月更新，动态资讯随项目进度发布。具体时间会在资讯板块提前说明。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">新成员可以从哪里开始？<span class="ic">＋</span></button>
+          <div class="faq-a"><p>建议新成员先浏览主题内容矩阵，按兴趣选择方向，再阅读参与指南中的四个步骤。无需任何前置经验，从观察者开始即可。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">暗黑51区是否接受内容投稿？<span class="ic">＋</span></button>
+          <div class="faq-a"><p>接受。社区共创入口长期开放，成员可提交选题、影像素材与场景说明。通过评审的内容会被纳入暗黑51区后续企划并在资讯中署名说明。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="tag">CONTACT</span>
+          <h2 id="contact-title">联系<span class="k">暗黑51区</span></h2>
+          <p>合作、媒体询价、社区事务与内容共创，均可通过以下方式与我们取得联系。</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="panel">
+          <h3>合作与媒体</h3>
+          <p>如需了解暗黑51区的品牌资料、视觉规范或线下场次合作，请提供机构名称、合作方向与时间安排，我们会在三个工作日内回复。</p>
+          <p>品牌合作邮箱：hello@anhei51.example</p>
+          <p>媒体联系邮箱：press@anhei51.example</p>
+        </div>
+        <div class="panel">
+          <h3>社区与共创</h3>
+          <p>社区成员可通过共创入口提交选题与记录，新成员可先阅读参与指南，再决定是否进入线下场次。</p>
+          <p>社区事务邮箱：community@anhei51.example</p>
+          <p>反馈说明：请尽量注明设备、时间段与具体情况，便于我们快速核对。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>暗黑51区</h4>
+        <p>暗黑51区品牌官方网站，记录暗黑风格主题内容、影像企划与社区共创，持续更新暗黑51区的品牌资讯与参与方式。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul class="foot-links">
+          <li><a href="#about">品牌故事</a></li>
+          <li><a href="#products">主题内容</a></li>
+          <li><a href="#info">动态资讯</a></li>
+          <li><a href="#guide">参与指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关注与联系</h4>
+        <ul class="foot-links">
+          <li><a href="#contact">合作咨询</a></li>
+          <li><a href="#contact">社区事务</a></li>
+          <li><a href="#contact">内容共创</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 暗黑51区 版权所有</span>
+      <span>暗黑51区 · 暗黑风格51区主题品牌</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="shareDlg" aria-labelledby="shareDlgTitle">
+  <h3 id="shareDlgTitle">分享与反馈</h3>
+  <p>你可以复制暗黑51区页面链接发送给朋友，或在此提交对暗黑51区内容与场次的建议。感谢你的关注。</p>
+  <div class="dlg-actions">
+    <button class="btn btn-ghost" id="dlgCopy" type="button">复制链接</button>
+    <button class="btn btn-primary" id="dlgClose" type="button">知道了</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var menuBtn = document.getElementById("menuBtn");
+  var navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", function () {
+    var open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  navLinks.addEventListener("click", function (e) {
+    if (e.target.tagName === "A" && window.innerWidth <= 860) {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById("toast");
+  var toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+  }
+
+  /* 搜索 + 标签筛选 */
+  var searchInput = document.getElementById("searchInput");
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll(".tag-btn"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#cardGrid .card"));
+  var emptyTip = document.getElementById("emptyTip");
+  var currentTag = "all";
+
+  function applyFilter() {
+    var q = (searchInput.value || "").trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var tagOk = currentTag === "all" || card.dataset.tag === currentTag;
+      var key = (card.dataset.key || "") + " " + (card.textContent || "");
+      var qOk = !q || key.toLowerCase().indexOf(q) !== -1;
+      var show = tagOk && qOk;
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+
+  searchInput.addEventListener("input", applyFilter);
+  tagBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      tagBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      currentTag = btn.dataset.tag;
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById("likeBtn");
+  var likeCount = document.getElementById("likeCount");
+  var baseLikes = 128;
+  var liked = false;
+  likeBtn.addEventListener("click", function () {
+    liked = !liked;
+    likeBtn.classList.toggle("liked", liked);
+    likeBtn.setAttribute("aria-pressed", liked ? "true" : "false");
+    likeCount.textContent = liked ? baseLikes + 1 : baseLikes;
+    likeBtn.firstChild.nodeValue = liked ? "♥ 已点赞 " : "♡ 点赞 ";
+    showToast(liked ? "感谢点赞，暗黑51区会继续更新" : "已取消点赞");
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById("favBtn");
+  var faved = false;
+  favBtn.addEventListener("click", function () {
+    faved = !faved;
+    favBtn.classList.toggle("done", faved);
+    favBtn.setAttribute("aria-pressed", faved ? "true" : "false");
+    favBtn.textContent = faved ? "★ 已收藏" : "☆ 收藏";
+    showToast(faved ? "已收藏暗黑51区页面" : "已取消收藏");
+  });
+
+  /* 复制链接 */
+  function copyLink(silent) {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        if (!silent) showToast("链接已复制到剪贴板");
+      }).catch(function () { fallbackCopy(url, silent); });
+    } else {
+      fallbackCopy(url, silent);
+    }
+  }
+  function fallbackCopy(text, silent) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      if (!silent) showToast("链接已复制到剪贴板");
+    } catch (err) {
+      if (!silent) showToast("复制失败，请手动复制地址栏链接");
+    }
+    document.body.removeChild(ta);
+  }
+  document.getElementById("copyBtn").addEventListener("click", function () { copyLink(false); });
+
+  /* 分享弹窗 */
+  var shareDlg = document.getElementById("shareDlg");
+  document.getElementById("shareBtn").addEventListener("click", function () {
+    if (typeof shareDlg.showModal === "function") { shareDlg.showModal(); }
+    else { showToast("请分享当前页面链接给朋友"); }
+  });
+  document.getElementById("dlgClose").addEventListener("click", function () { shareDlg.close(); });
+  document.getElementById("dlgCopy").addEventListener("click", function () {
+    copyLink(true);
+    shareDlg.close();
+    showToast("链接已复制，可分享给朋友");
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll(".faq-q").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var item = btn.parentElement;
+      var open = item.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.querySelector(".ic").textContent = open ? "＋" : "＋";
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", function () {
+    if (window.scrollY > 420) { toTop.classList.add("show"); }
+    else { toTop.classList.remove("show"); }
+  }, { passive: true });
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* 导航高亮 */
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section[id]"));
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  window.addEventListener("scroll", function () {
+    var pos = window.scrollY + 120;
+    var current = "";
+    sections.forEach(function (sec) {
+      if (sec.offsetTop <= pos) current = sec.id;
+    });
+    navAnchors.forEach(function (a) {
+      var href = a.getAttribute("href").replace("#", "");
+      a.classList.toggle("active", href === current);
+    });
+  }, { passive: true });
+
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://anhei51.example/#website",
+      "url": "https://anhei51.example/",
+      "name": "暗黑51区",
+      "description": "暗黑51区品牌官方网站，聚焦暗黑51区主题内容、影像企划与社区共创。",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-03"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://anhei51.example/#organization",
+      "name": "暗黑51区",
+      "alternateName": "暗黑风格51区",
+      "url": "https://anhei51.example/",
+      "logo": "https://anhei51.example/logo.png",
+      "description": "暗黑51区是一个以暗黑风格视觉、主题企划与影像记录为核心的品牌，并运营社区与线下主题场次。",
+      "email": "hello@anhei51.example"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://anhei51.example/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "暗黑51区是什么类型的品牌？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "暗黑51区是一个以暗黑风格视觉与主题内容为核心内容的品牌，涵盖主题企划、影像记录、社区交流与线下场次等方向。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何参与暗黑51区的线下活动？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "线下场次采用预约制，需先阅读基础说明、提交参与意向并完成线上说明会，之后进入线下报名名单。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "暗黑51区的内容多久更新一次？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "主题企划按季度推进，影像与记录类内容每月更新，动态资讯随项目进度发布。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
